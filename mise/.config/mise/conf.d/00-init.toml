@@ -8,7 +8,7 @@ cargo-binstall = "latest"  # faster cargo installs
 [settings]
 # tools can read the versions files used by other version managers
 # for example, .nvmrc in the case of node"s nvm
-idiomatic_version_file_enable_tools = ["node", "go", "python", "rust"]
+idiomatic_version_file_enable_tools = ["node", "python", "rust"]
 trusted_config_paths = ["~/dev", "~/dotfiles"]
 experimental = true
 
