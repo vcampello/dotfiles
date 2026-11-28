@@ -50,19 +50,35 @@ return {
                 end
             end
 
+            ---fzf-lua jumps asynchronously, so center on the next real window move
+            local function center_after_jump()
+                local group = vim.api.nvim_create_augroup("LspJumpCenter", { clear = true })
+                vim.api.nvim_create_autocmd({ "CursorMoved", "BufWinEnter" }, {
+                    group = group,
+                    callback = function()
+                        -- ignore fzf's floating window
+                        if vim.api.nvim_win_get_config(0).relative ~= "" then
+                            return
+                        end
+                        vim.api.nvim_clear_autocmds({ group = group })
+                        vim.cmd.normal({ "zz", bang = true })
+                    end,
+                })
+            end
+
             local fzf = require("fzf-lua")
             -- override: vim.lsp.buf.code_action
             map("n", "gra", fzf.lsp_code_actions, "Code Action")
 
             --- these 2 are used way too often
             map("n", "gd", function()
+                center_after_jump()
                 fzf.lsp_definitions({ jump1 = true })
-                vim.cmd.normal("zz") -- centralise after jumping
             end, "Definitions")
 
             map("n", "gD", function()
+                center_after_jump()
                 fzf.lsp_typedefs({ jump1 = true })
-                vim.cmd.normal("zz") -- centralise after jumping
             end, "Type Definition")
 
             -- override: vim.lsp.buf.references
@@ -72,8 +88,8 @@ return {
 
             -- override: vim.lsp.buf_impementation
             map("n", "gri", function()
+                center_after_jump()
                 fzf.lsp_implementations({ jump1 = true })
-                vim.cmd.normal("zz") -- centralise after jumping
             end, "Implementation")
 
             -- override: vim.lsp.buf.document_symbols
