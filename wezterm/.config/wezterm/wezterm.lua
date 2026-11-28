@@ -98,11 +98,11 @@ end
 --- mouse bindings
 --------------------------------------------------------------------------------
 config.mouse_bindings = {
-    -- Disable the default click behavior
+    -- Copy on release, but do not open links on a plain click
     {
         event = { Up = { streak = 1, button = "Left" } },
         mods = "NONE",
-        action = wez.action.DisableDefaultAssignment,
+        action = wez.action.CompleteSelection("ClipboardAndPrimarySelection"),
     },
     -- Ctrl-click will open the link under the mouse cursor
     {
