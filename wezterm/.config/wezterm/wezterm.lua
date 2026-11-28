@@ -4,25 +4,23 @@ local config = wez.config_builder()
 
 -- my stuff
 local theme = require("theme")
-local utils = require("utils")
+
+local target = wez.target_triple
 
 --------------------------------------------------------------------------------
 --- OS specific config
 --------------------------------------------------------------------------------
-if utils.is_macos(wez.target_triple) then
-    -- MacOS detected
+if target:find("darwin") then
     config.font_size = 14
     config.default_prog = { "/opt/homebrew/bin/fish", "-l" }
     -- prevent post suspend crash on MacOS
     -- https://github.com/wezterm/wezterm/issues/7291
     config.front_end = "WebGpu"
-elseif utils.is_linux(wez.target_triple) then
-    -- linux detected
+elseif target:find("linux") then
     config.font_size = 11
     config.window_decorations = "RESIZE"
     config.enable_wayland = false -- fix windows decoration issues on wayland
-elseif utils.is_windows(wez.target_triple) then
-    -- windows detected
+elseif target:find("windows") then
     config.font_size = 10
     config.wsl_domains = {
         {
