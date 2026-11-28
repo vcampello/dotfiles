@@ -1,0 +1,157 @@
+// Rose Pine dark chrome that stays readable over both light and dark panes.
+// Based on the Rose Pine main palette, lifted to the surface color so it does
+// not read as a black slab next to light content.
+themes {
+    rose-pine-universal {
+        text_unselected {
+            base "#e0def4"
+            background "#1f1d2e"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        text_selected {
+            base "#e0def4"
+            background "#403d52"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        ribbon_unselected {
+            base "#908caa"
+            background "#26233a"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        ribbon_selected {
+            base "#e0def4"
+            background "#31748f"
+            emphasis_0 "#f6c177"
+            emphasis_1 "#ebbcba"
+            emphasis_2 "#9ccfd8"
+            emphasis_3 "#191724"
+        }
+        ribbon_hover {
+            base "#e0def4"
+            background "#403d52"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        table_title {
+            base "#9ccfd8"
+            background "#1f1d2e"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#f6c177"
+            emphasis_2 "#9ccfd8"
+            emphasis_3 "#c4a7e7"
+        }
+        table_cell_unselected {
+            base "#e0def4"
+            background "#1f1d2e"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        table_cell_selected {
+            base "#e0def4"
+            background "#403d52"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        list_unselected {
+            base "#e0def4"
+            background "#1f1d2e"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        list_selected {
+            base "#e0def4"
+            background "#403d52"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        frame_unselected {
+            base "#403d52"
+            background "#1f1d2e"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        frame_selected {
+            base "#908caa"
+            background "#1f1d2e"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        frame_highlight {
+            base "#f6c177"
+            background "#1f1d2e"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        exit_code_success {
+            base "#9ccfd8"
+            background "#1f1d2e"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        exit_code_error {
+            base "#eb6f92"
+            background "#1f1d2e"
+            emphasis_0 "#eb6f92"
+            emphasis_1 "#9ccfd8"
+            emphasis_2 "#f6c177"
+            emphasis_3 "#c4a7e7"
+        }
+        multiplayer_user_colors {
+            player_1 "#eb6f92"
+            player_2 "#9ccfd8"
+            player_3 "#f6c177"
+            player_4 "#c4a7e7"
+            player_5 "#31748f"
+            player_6 "#ebbcba"
+            player_7 "#908caa"
+            player_8 "#6e6a86"
+            player_9 "#524f67"
+            player_10 "#403d52"
+        }
+        terminal_colors {
+            black "#26233a"
+            red "#eb6f92"
+            green "#9ccfd8"
+            yellow "#f6c177"
+            blue "#31748f"
+            magenta "#c4a7e7"
+            cyan "#ebbcba"
+            white "#e0def4"
+            bright_black "#6e6a86"
+            bright_red "#eb6f92"
+            bright_green "#9ccfd8"
+            bright_yellow "#f6c177"
+            bright_blue "#31748f"
+            bright_magenta "#c4a7e7"
+            bright_cyan "#ebbcba"
+            bright_white "#e0def4"
+        }
+    }
+}

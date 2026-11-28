@@ -30,7 +30,7 @@ web_client {
 show_startup_tips false
 copy_on_select true
 
-theme "ayu-dark"
+theme "rose-pine-universal"
 // stacked_pane_list false
 stacked_pane_list_orientation "horizontal"
 

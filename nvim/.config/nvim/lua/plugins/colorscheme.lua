@@ -43,4 +43,36 @@ function M.kintsugi()
     }
 end
 
-return M.kintsugi()
+function M.rosepine()
+    return {
+        "rose-pine/neovim",
+        name = "rose-pine",
+        lazy = false,
+        priority = 1000,
+        config = function()
+            require("rose-pine").setup({
+                variant = "auto",
+                dark_variant = "main",
+                styles = {
+                    transparency = true,
+                },
+                palette = {
+                    dawn = {
+                        muted = "#534d68",
+                        subtle = "#3e3852",
+                        text = "#2a253f",
+                        love = "#ad2f5e",
+                        gold = "#9f5200",
+                        rose = "#b13e3a",
+                        pine = "#176487",
+                        foam = "#186b7a",
+                        iris = "#6c47a1",
+                    },
+                },
+            })
+            vim.cmd.colorscheme("rose-pine")
+        end,
+    }
+end
+
+return M.rosepine()
