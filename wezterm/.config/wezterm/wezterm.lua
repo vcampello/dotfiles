@@ -33,8 +33,8 @@ end
 -- Disable as the pop-up comes up way too often
 config.warn_about_missing_glyphs = false
 config.font = wez.font("IoskeleyMono Nerd Font", { stretch = "SemiCondensed" })
--- fix strike through position
--- might not work at all until this is set -> https://wezfurlong.org/wezterm/faq.html#how-do-i-enable-undercurl-curly-underlines
+-- nudge strike-through up; undercurl is handled by zellij, which overrides TERM
+-- in its panes anyway
 config.strikethrough_position = "0.6cell"
 -- disable ligatures
 config.harfbuzz_features = { "calt=0" }
