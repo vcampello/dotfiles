@@ -29,30 +29,4 @@ function M.is_windows(target)
     return target == M.TARGET.win_x86_64
 end
 
----Concatenate array
----@param ... any[] other tables to be merged
----@return table out single table with all elements
-function M.concat_array(...)
-    local args = { ... }
-    local out = {}
-
-    for _, tbl in ipairs(args) do
-        for _, v in ipairs(tbl) do
-            table.insert(out, v)
-        end
-    end
-    return out
-end
-
----Concatenate array
----@param list any[]
----@param ... any other tables to be merged
-function M.insert_many(list, ...)
-    local args = { ... }
-
-    for _, v in ipairs(args) do
-        table.insert(list, v)
-    end
-end
-
 return M
