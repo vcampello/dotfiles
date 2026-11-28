@@ -30,7 +30,9 @@ web_client {
 show_startup_tips false
 copy_on_select true
 
-theme "iceberg-dark"
+theme "ayu-dark"
+// stacked_pane_list false
+stacked_pane_list_orientation "horizontal"
 
 // keep all the defaults and overload the locked mode with pseudo-mode-less keybindings
 default_mode "locked"
@@ -370,3 +372,8 @@ keybinds clear-defaults=true {
     }
 }
 
+mouse_click_through true
+terminal {
+    opacity 1
+    blur true
+}
