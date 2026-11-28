@@ -22,12 +22,6 @@ elseif target:find("linux") then
     config.enable_wayland = false -- fix windows decoration issues on wayland
 elseif target:find("windows") then
     config.font_size = 10
-    config.wsl_domains = {
-        {
-            name = "WSL:Ubuntu",
-            distribution = "Ubuntu",
-        },
-    }
     config.default_domain = "WSL:Ubuntu"
 else
     config.font_size = 10.5
