@@ -6,5 +6,5 @@ quote_style = "AutoPreferDouble"
 call_parentheses = "Always"
 collapse_simple_statement = "Never"
 
-# [sort_requires]
-# enabled = true
+[sort_requires]
+enabled = true
