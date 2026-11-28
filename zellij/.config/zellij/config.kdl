@@ -30,7 +30,9 @@ web_client {
 show_startup_tips false
 copy_on_select true
 
-theme "rose-pine-universal"
+theme "catppuccin-mocha"
+theme_dark "catppuccin-mocha"
+theme_light "catppuccin-latte"
 // stacked_pane_list false
 stacked_pane_list_orientation "horizontal"
 
@@ -59,6 +61,7 @@ keybinds clear-defaults=true {
         // quick mode access
         bind "Ctrl g" { SwitchToMode "normal"; }
         bind "Ctrl a" { SwitchToMode "tmux"; }
+        bind "Alt y" { ToggleTheme; }
 
         // copy mode
         bind "Alt p" { EditScrollback; }

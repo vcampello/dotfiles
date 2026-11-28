@@ -84,7 +84,6 @@ local appearance = (wez.gui and wez.gui.get_appearance()) or "Dark"
 local is_dark = appearance:find("Dark") ~= nil
 
 config.color_scheme = theme.get_scheme(is_dark)
-config.colors = theme.get_palette(is_dark)
 -- Can be overridden by editors and other applications
 config.default_cursor_style = "BlinkingBlock"
 
@@ -115,7 +114,7 @@ local background = {
     {
         source = {
             -- Color = theme.COLORS.brown,
-            Color = theme.palettes.dark.background,
+            Color = theme.get_background(true),
         },
         width = "100%",
         height = "100%",
