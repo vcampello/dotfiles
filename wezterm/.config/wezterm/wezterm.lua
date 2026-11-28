@@ -81,20 +81,6 @@ config.color_scheme = theme.get_scheme(is_dark)
 -- Can be overridden by editors and other applications
 config.default_cursor_style = "BlinkingBlock"
 
--- config.colors = {
---     -- The color of the split lines between panes
---     split = theme.COLORS.white,
---     cursor_bg = theme.COLORS.bloodOrange,
---     cursor_fg = theme.COLORS.white,
---     cursor_border = theme.COLORS.amber,
---
---     selection_bg = theme.COLORS.nordic_gray1,
---     selection_fg = theme.COLORS.nordic_fg_bright,
---     tab_bar = {
---         background = theme.palette.status_bar.bg,
---     },
--- }
-
 -- TODO: add a shortcut to toggle the background
 local background = {
     {
