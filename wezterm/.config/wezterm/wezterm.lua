@@ -80,8 +80,7 @@ local background = {
     },
     {
         source = {
-            -- Color = theme.COLORS.brown,
-            Color = theme.get_background(true),
+            Color = theme.backgrounds.dark,
         },
         width = "100%",
         height = "100%",
