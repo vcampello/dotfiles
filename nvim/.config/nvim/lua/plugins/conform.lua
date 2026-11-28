@@ -1,21 +1,39 @@
 local format_utils = require("lib.format_utils")
 
----Configure multiple language with the same formatter
----@param formatters conform.FiletypeFormatter
----@param langs string[]
+local prettier = { "prettierd", "prettier", stop_after_first = true }
+local biome = { "biome", "biome-organize-imports", stop_after_first = false }
+
+---Languages that can be formatted by either prettier or biome
+local web_languages = {
+    "graphql",
+    "html",
+    "javascript",
+    "javascriptreact",
+    "json",
+    "jsonc",
+    "markdown",
+    "typescript",
+    "typescriptreact",
+    "vue",
+}
+
+---Pick the formatter based on the buffer's project config, preferring prettier
+---@param bufnr integer
 ---@return table
-local function use_formatter_for(formatters, langs)
-    if langs == nil then
-        langs = {}
-    end
+local function web_formatter(bufnr)
+    return format_utils.has_prettier_config(bufnr) and prettier or biome
+end
 
-    local mapped = {}
+---@type table<string, conform.FiletypeFormatter>
+local formatters_by_ft = {
+    lua = { "stylua" },
+    python = { "ruff_fix", "ruff_format" },
+    rust = { "rustfmt" },
+    sh = { "shfmt" },
+}
 
-    for _, value in ipairs(langs) do
-        mapped[value] = formatters
-    end
-
-    return mapped
+for _, filetype in ipairs(web_languages) do
+    formatters_by_ft[filetype] = web_formatter
 end
 
 return {
@@ -35,9 +53,9 @@ return {
             },
             biome = {
                 -- Should be a function so it executes with the correct context
-                env = function()
+                env = function(_, ctx)
                     -- NOTE: setting BIOME_CONFIG_PATH causes errors if the project has a biome config
-                    if format_utils.has_biome_config() then
+                    if format_utils.has_biome_config(ctx.buf) then
                         return {}
                     end
 
@@ -47,41 +65,7 @@ return {
                 end,
             },
         },
-        formatters_by_ft = vim.tbl_deep_extend(
-            "force",
-            {
-                lua = { "stylua" },
-                python = { "ruff_fix", "ruff_format" },
-                rust = { "rustfmt" },
-                sh = { "shfmt" },
-            },
-            -- core prettier languages
-            use_formatter_for({ "prettierd", "prettier", stop_after_first = true }, {
-                "graphql",
-                "html",
-                "javascript",
-                "javascriptreact",
-                "json",
-                "jsonc",
-                "markdown",
-                "typescript",
-                "typescriptreact",
-                "vue",
-            }),
-            -- override prettier config with biome when prettier is missing
-            format_utils.has_prettier_config() and {}
-                or use_formatter_for({ "biome", "biome-organize-imports", stop_after_first = false }, {
-                    "graphql",
-                    "html",
-                    "javascript",
-                    "javascriptreact",
-                    "json",
-                    "jsonc",
-                    "typescript",
-                    "typescriptreact",
-                    "vue",
-                })
-        ),
+        formatters_by_ft = formatters_by_ft,
         format_on_save = function()
             if not Config.auto_format then
                 vim.notify("autoformat is disabled", vim.log.levels.INFO)
