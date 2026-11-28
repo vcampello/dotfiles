@@ -68,7 +68,6 @@ return {
         formatters_by_ft = formatters_by_ft,
         format_on_save = function()
             if not Config.auto_format then
-                vim.notify("autoformat is disabled", vim.log.levels.INFO)
                 return
             end
 

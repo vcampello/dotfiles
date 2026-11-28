@@ -10,7 +10,7 @@ return {
             telemetry = { enable = false },
             diagnostics = {
                 -- Get the language server to recognize the `vim` global
-                globals = { "vim", "Snacks" },
+                globals = { "vim" },
                 -- Ignore noisy warnings
                 disable = { "missing-fields" },
             },

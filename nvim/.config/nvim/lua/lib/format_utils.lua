@@ -2,21 +2,11 @@ local M = {}
 
 local conf_path = vim.fn.stdpath("config")
 
----List of prettier configurations
+---Formatter configurations shipped with this repo
 M.store = {
-    prettier = tostring(vim.fn.expand(conf_path .. "/other-configs/prettierrc.json")),
-    biome = tostring(vim.fn.expand(conf_path .. "/other-configs/biome.jsonc")),
+    prettier = conf_path .. "/other-configs/prettierrc.json",
+    biome = conf_path .. "/other-configs/biome.jsonc",
 }
-
----Validate known prettier configurations
-function M.validate_config_store()
-    vim.notify("Validating formatter config store...", vim.log.levels.INFO)
-
-    for key, value in pairs(M.store) do
-        local status = vim.fn.filereadable(value) and "valid" or "invalid"
-        vim.notify(string.format("- [%s] %s: %s", status, key, value), vim.log.levels.INFO)
-    end
-end
 
 ---Files that indicate a prettier config in a project
 local prettier_config_names = {

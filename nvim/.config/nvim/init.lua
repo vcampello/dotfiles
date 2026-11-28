@@ -23,7 +23,6 @@ require("lazy").setup({
         border = "single",
     },
     change_detection = {
-        notify = true,
         enabled = false,
     },
     -- NOTE: automatically add plugins, configuration, etc from `lua/plugins/*.lua`
