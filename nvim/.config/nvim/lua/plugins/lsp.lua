@@ -45,7 +45,10 @@ return {
             if client then
                 if client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
                     map("n", "grI", function()
-                        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }))
+                        vim.lsp.inlay_hint.enable(
+                            not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }),
+                            { bufnr = bufnr }
+                        )
                     end, "Toggle inlay hints")
                 end
             end
