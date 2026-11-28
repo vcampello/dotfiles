@@ -41,7 +41,7 @@ return {
     ---@module 'conform'
     ---@type conform.setupOpts
     opts = {
-        log_level = vim.log.levels.DEBUG,
+        log_level = vim.log.levels.WARN,
         formatters = {
             prettierd = {
                 -- Should be a function so it executes with the correct context
