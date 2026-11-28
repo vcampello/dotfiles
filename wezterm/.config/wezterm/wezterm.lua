@@ -32,11 +32,6 @@ elseif target:find("windows") then
 else
     config.font_size = 10.5
 end
-config.unix_domains = {
-    {
-        name = "unix",
-    },
-}
 
 --------------------------------------------------------------------------------
 --- font rendering
