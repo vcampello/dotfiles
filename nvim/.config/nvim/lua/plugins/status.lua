@@ -40,6 +40,10 @@ return {
             extensions = { "neo-tree" },
             options = {
                 globalstatus = true,
+                disabled_filetypes = {
+                    -- keep neo-tree's own source selector winbar
+                    winbar = { "neo-tree" },
+                },
             },
             winbar = {
                 lualine_c = { comp.filename },
