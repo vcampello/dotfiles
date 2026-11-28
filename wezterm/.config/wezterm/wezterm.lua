@@ -19,13 +19,11 @@ if utils.is_macos(wez.target_triple) then
 elseif utils.is_linux(wez.target_triple) then
     -- linux detected
     config.font_size = 11
-    config.line_height = 1.0
     config.window_decorations = "RESIZE"
     config.enable_wayland = false -- fix windows decoration issues on wayland
 elseif utils.is_windows(wez.target_triple) then
     -- windows detected
     config.font_size = 10
-    -- config.cell_width = 1
     config.wsl_domains = {
         {
             name = "WSL:Ubuntu",
@@ -47,11 +45,7 @@ config.unix_domains = {
 --------------------------------------------------------------------------------
 -- Disable as the pop-up comes up way too often
 config.warn_about_missing_glyphs = false
-config.font = wez.font("IoskeleyMono Nerd Font", {
-    weight = "Regular",
-    stretch = "SemiCondensed",
-    style = "Normal",
-})
+config.font = wez.font("IoskeleyMono Nerd Font", { stretch = "SemiCondensed" })
 -- fix strike through position
 -- might not work at all until this is set -> https://wezfurlong.org/wezterm/faq.html#how-do-i-enable-undercurl-curly-underlines
 config.strikethrough_position = "0.6cell"
