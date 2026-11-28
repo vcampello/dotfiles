@@ -6,6 +6,7 @@ return {
         require("mini.splitjoin").setup()
         require("mini.ai").setup()
         require("mini.bracketed").setup()
+        require("mini.pairs").setup()
 
         -- setup diff
         require("mini.diff").setup({ view = { style = "sign" } })
