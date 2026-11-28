@@ -38,7 +38,7 @@ return {
                     handler = function(args)
                         -- map <esc> to enter normal mode (by default closes prompt)
                         -- don't forget `opts.buffer` to specify the buffer of the popup.
-                        vim.keymap.set("i", "<esc>", vim.cmd.stopinsert, { noremap = true, buffer = args.bufnr })
+                        vim.keymap.set("i", "<esc>", vim.cmd.stopinsert, { buffer = args.bufnr })
                     end,
                 },
                 {

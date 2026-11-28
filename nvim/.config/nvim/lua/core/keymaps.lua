@@ -7,12 +7,6 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll up (centralised)" })
 vim.keymap.set("n", "n", "nzzzv", { desc = "Next search match (centralised)" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search match (centralised)" })
 
--- Window navigation (will get overridden by smart-splits)
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Focus on left window" })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Focus on below window" })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Focus on above window" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Focus on right window" })
-
 vim.keymap.set("v", ">", ">gv", { desc = "Increase indent" })
 vim.keymap.set("v", "<", "<gv", { desc = "Decrease indent" })
 
@@ -31,13 +25,13 @@ vim.api.nvim_create_autocmd({ "TermOpen" }, {
 vim.keymap.set("x", "g/", "<Esc>/\\%V", { desc = "Search visual selection" })
 
 -- copy to clipboard
-vim.keymap.set("v", "<leader>y", '"+y', { desc = "Copy selection to clipboard", noremap = true })
-vim.keymap.set("n", "<leader>Y", '"+yg_', { desc = "Copy to end of line (without newline)", noremap = true })
-vim.keymap.set("n", "<leader>y", '"+y', { desc = "Copy to clipboard", noremap = true })
-vim.keymap.set("n", "<leader>yy", '"+yy', { desc = "Copy line to clipboard", noremap = true })
+vim.keymap.set("v", "<leader>y", '"+y', { desc = "Copy selection to clipboard" })
+vim.keymap.set("n", "<leader>Y", '"+yg_', { desc = "Copy to end of line (without newline)" })
+vim.keymap.set("n", "<leader>y", '"+y', { desc = "Copy to clipboard" })
+vim.keymap.set("n", "<leader>yy", '"+yy', { desc = "Copy line to clipboard" })
 
 -- paste from clipboard
-vim.keymap.set("n", "<leader>p", '"+p', { desc = "Paste from clipboard (after)", noremap = true })
-vim.keymap.set("n", "<leader>P", '"+P', { desc = "Paste from clipboard (before)", noremap = true })
-vim.keymap.set("v", "<leader>p", '"+p', { desc = "Paste from clipboard over selection (after)", noremap = true })
-vim.keymap.set("v", "<leader>P", '"+P', { desc = "Paste from clipboard over selection (before)", noremap = true })
+vim.keymap.set("n", "<leader>p", '"+p', { desc = "Paste from clipboard (after)" })
+vim.keymap.set("n", "<leader>P", '"+P', { desc = "Paste from clipboard (before)" })
+vim.keymap.set("v", "<leader>p", '"+p', { desc = "Paste from clipboard over selection (after)" })
+vim.keymap.set("v", "<leader>P", '"+P', { desc = "Paste from clipboard over selection (before)" })
