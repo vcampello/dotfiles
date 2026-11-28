@@ -2,9 +2,6 @@
 local wez = require("wezterm")
 local config = wez.config_builder()
 
--- my stuff
-local theme = require("theme")
-
 local target = wez.target_triple
 
 --------------------------------------------------------------------------------
@@ -61,10 +58,14 @@ config.audible_bell = "Disabled"
 --------------------------------------------------------------------------------
 --- theming
 --------------------------------------------------------------------------------
+local dark_scheme = "Catppuccin Mocha"
+local light_scheme = "Catppuccin Latte"
+local dark_background = "#1e1e2e"
+
 local appearance = (wez.gui and wez.gui.get_appearance()) or "Dark"
 local is_dark = appearance:find("Dark") ~= nil
 
-config.color_scheme = theme.get_scheme(is_dark)
+config.color_scheme = is_dark and dark_scheme or light_scheme
 -- Can be overridden by editors and other applications
 config.default_cursor_style = "BlinkingBlock"
 
@@ -80,7 +81,7 @@ local background = {
     },
     {
         source = {
-            Color = theme.backgrounds.dark,
+            Color = dark_background,
         },
         width = "100%",
         height = "100%",
