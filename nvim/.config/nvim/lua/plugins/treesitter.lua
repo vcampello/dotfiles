@@ -35,10 +35,7 @@ return {
             -- Enable syntax highlighting and other treesitter features
             vim.treesitter.start(buf, language)
 
-            -- Enable treesitter based folds
-            -- For more info on folds see `:help folds`
-            -- vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-            -- vim.wo.foldmethod = 'expr'
+            -- Folds are configured globally in core/options.lua
 
             -- Check if treesitter indentation is available for this language, and if so enable it
             -- in case there is no indent query, the indentexpr will fallback to the vim's built in one

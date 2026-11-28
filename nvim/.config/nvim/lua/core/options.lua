@@ -17,14 +17,6 @@ vim.opt.mouse = "a"
 -- Don't show the mode, since it's already in the status line
 vim.opt.showmode = false
 
--- Sync clipboard between OS and Neovim.
---  Schedule the setting after `UiEnter` because it can increase startup-time.
---  Remove this option if you want your OS clipboard to remain independent.
---  See `:help 'clipboard'`
--- vim.schedule(function()
---     vim.opt.clipboard = "unnamedplus"
--- end)
-
 -- Enable break indent
 vim.opt.breakindent = true
 
@@ -90,9 +82,6 @@ vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.opt.foldlevel = 99 -- start unfolded
 vim.opt.foldlevelstart = 99
 
--- Writing
--- vim.opt.spell = true
-
 -- enable jumping to files in terminal output using gf
 -- may cause performance issues with :find
 vim.opt.path:append("**")
@@ -106,9 +95,7 @@ local cache_dir = vim.fn.stdpath("data")
 local unique_id = vim.fn.fnamemodify(workspace_path, ":t") .. "_" .. vim.fn.sha256(workspace_path):sub(1, 8) ---@type string
 vim.opt.shadafile = cache_dir .. "/myshada/" .. unique_id .. ".shada"
 
--- TODO: automatically delete this file once it grows past n MiB
--- vim.lsp.set_log_level("DEBUG")
--- vim.lsp.log.set_format_func(vim.inspect)
+-- TODO: periodically delete stale shada files once they grow too large
 
 -- diagnostics - this may be overridden elsewhere
 vim.diagnostic.config({

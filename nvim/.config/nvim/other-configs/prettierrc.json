@@ -7,12 +7,7 @@
   "tabWidth": 4,
   "overrides": [
     {
-      "files": [
-        "**/*.json",
-        "**/*.{yaml,yml}",
-        "**/*.{json,jsonc}",
-        "**/*.html"
-      ],
+      "files": ["**/*.{json,jsonc,yaml,yml,html}"],
       "options": { "tabWidth": 2 }
     }
   ]

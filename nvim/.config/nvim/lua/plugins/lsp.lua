@@ -1,5 +1,4 @@
 return {
-    -- lazy = false,
     -- LSP Configuration & Plugins
     "neovim/nvim-lspconfig",
     dependencies = {
@@ -83,8 +82,6 @@ return {
             -- See `:help K` for why this keymap
             map("n", "K", vim.lsp.buf.hover, "Hover Documentation")
             map("n", "<leader>k", vim.lsp.buf.signature_help, "Signature Documentation")
-            --handled by blink
-            -- map("i", "<c-k>", vim.lsp.buf.signature_help, "Signature Documentation")
 
             -- Lesser used LSP functionality
             map("n", "grw", vim.lsp.buf.add_workspace_folder, "Workspace Add Folder")
@@ -93,7 +90,6 @@ return {
                 vim.print(vim.lsp.buf.list_workspace_folders())
             end, "Workspace List Folders")
 
-            -- TODO: improve this
             local function format()
                 require("conform").format({ async = true, lsp_format = "fallback" })
             end
