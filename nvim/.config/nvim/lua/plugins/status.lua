@@ -74,7 +74,8 @@ return {
                             local line_end, col_end = vim.fn.line("."), vim.fn.col(".")
 
                             -- box (no need for a character count in this case)
-                            if mode:match("") then
+                            -- \22 is Ctrl-V (0x16), which mode() returns for blockwise visual
+                            if mode:match("\22") then
                                 return string.format(
                                     "%dx%d",
                                     math.abs(line_start - line_end) + 1,
