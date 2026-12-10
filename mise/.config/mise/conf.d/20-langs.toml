@@ -1,3 +1,6 @@
+# setup mr boxington for rust
+wrappers = { cargo = { command = "mbx", env = { MBX_CARGO_SHIM_MODE = "1" } } }
+
 [tools]
 # golang
 go = "latest"
@@ -15,8 +18,8 @@ bun = "latest"
 "npm:@fsouza/prettierd" = "latest"  # formatter for many other files (may consider eslint_d too)
 
 # rust
-rust = { version = "latest", components = "rust-analyzer" }
-sccache = "latest"
+rust = { version = "latest", components = "rust-analyzer", mr_boxington = true }
+mr-boxington = { version = "latest", workflow = "release.yml@refs/heads/main" }
 
 # lua
 lua = "latest"
@@ -43,4 +46,3 @@ shellcheck = "latest"
 [env]
 # disable go's internal toolchain installer
 GOTOOLCHAIN = "local"
-RUSTC_WRAPPER = "sccache"
