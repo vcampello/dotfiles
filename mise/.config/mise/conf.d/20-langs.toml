@@ -18,7 +18,7 @@ bun = "latest"
 "npm:@fsouza/prettierd" = "latest"  # formatter for many other files (may consider eslint_d too)
 
 # rust
-rust = { version = "latest", components = "rust-analyzer", mr_boxington = true }
+rust = { version = "1.100.1", components = ["rust-analyzer", "clippy", "rustfmt"], mr_boxington = true }
 mr-boxington = { version = "latest", workflow = "release.yml@refs/heads/main" }
 
 # lua
