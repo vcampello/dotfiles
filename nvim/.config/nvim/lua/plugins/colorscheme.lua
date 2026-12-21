@@ -1,6 +1,7 @@
 return {
     {
         "f-person/auto-dark-mode.nvim",
+        enabled = false,
         lazy = false,
         priority = 1000,
         opts = {},

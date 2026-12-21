@@ -63,7 +63,8 @@ local light_scheme = "Catppuccin Latte"
 local dark_background = "#1e1e2e"
 
 local appearance = (wez.gui and wez.gui.get_appearance()) or "Dark"
-local is_dark = appearance:find("Dark") ~= nil
+local always_dark = true
+local is_dark = appearance:find("Dark") ~= nil or always_dark
 
 config.color_scheme = is_dark and dark_scheme or light_scheme
 -- Can be overridden by editors and other applications
