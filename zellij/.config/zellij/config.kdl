@@ -378,4 +378,7 @@ mouse_click_through true
 terminal {
     opacity 0.9
     blur true
+    cursor_style "block"
+    cursor_blink true
 }
+serialize_pane_viewport true

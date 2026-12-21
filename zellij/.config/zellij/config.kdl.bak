@@ -15,14 +15,13 @@ plugins {
     welcome-screen location="zellij:session-manager" {
         welcome_screen true
     }
-        // panel + neovim navigation
-    navigator location="https://github.com/hiasr/vim-zellij-navigator/releases/download/0.3.0/vim-zellij-navigator.wasm"
 }
 
 // Plugins to load in the background when a new session starts
 // eg. "file:/path/to/my-plugin.wasm"
 // eg. "https://example.com/my-plugin.wasm"
 load_plugins {
+    navigator location="https://github.com/hiasr/vim-zellij-navigator/releases/download/0.3.0/vim-zellij-navigator.wasm"
 }
 web_client {
     font "monospace"
@@ -377,6 +376,8 @@ keybinds clear-defaults=true {
 
 mouse_click_through true
 terminal {
-    opacity 1
+    opacity 0.9
     blur true
+    cursor_style "block"
+    cursor_blink true
 }
