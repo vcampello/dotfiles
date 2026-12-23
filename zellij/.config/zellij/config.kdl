@@ -379,6 +379,6 @@ terminal {
     opacity 0.9
     blur true
     cursor_style "block"
-    cursor_blink true
+    cursor_blink false
 }
 serialize_pane_viewport true
