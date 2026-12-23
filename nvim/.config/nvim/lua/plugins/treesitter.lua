@@ -102,7 +102,12 @@ return {
             },
             ---@module 'render-markdown'
             ---@type render.md.UserConfig
-            opts = {},
+            opts = { enabled = false },
+            keys = {
+                vim.keymap.set("n", "<leader>m", function()
+                    require("render-markdown").buf_toggle()
+                end, { silent = true, desc = "Toggle Render Markdown" }),
+            },
         },
     },
 }
