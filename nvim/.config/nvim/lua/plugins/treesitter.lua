@@ -84,7 +84,7 @@ return {
             opts = {
                 multiwindow = true,
                 separator = "─",
-                multiline_threshold = 2,
+                multiline_threshold = 5,
             },
             keys = {
                 vim.keymap.set("n", "<leader>;", function()
